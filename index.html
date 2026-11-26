@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hand Catch · 반응속도 테스트</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage">
+    <video id="video" autoplay muted playsinline></video>
+    <canvas id="canvas"></canvas>
+
+    <header id="hud" hidden>
+      <span>공 <b id="hud-count">0/15</b></span>
+      <span>잡음 <b id="hud-hit">0</b></span>
+      <span>놓침 <b id="hud-miss">0</b></span>
+      <span>최근 <b id="hud-last">-</b></span>
+    </header>
+
+    <section id="intro" class="panel">
+      <h1>반응속도 테스트</h1>
+      <p class="sub">어느 공이 언제 떨어질지 모른다</p>
+      <ol>
+        <li>위에 매달린 공 5개 중 하나가 언제든 떨어진다 (가끔 연달아)</li>
+        <li>손을 펴고 기다리다가 공으로 가져간다 ✋</li>
+        <li>공에 닿은 상태에서 <b>주먹을 쥐면</b> 잡힌다 ✊</li>
+        <li>떨어지기 시작한 순간부터 잡을 때까지의 시간을 잰다</li>
+      </ol>
+      <p class="sub">총 <b id="intro-total">20</b>번 · 손만 닿으면 안 잡힘</p>
+      <button id="btn-start" type="button" disabled>준비 중…</button>
+    </section>
+
+    <section id="result" class="panel" hidden>
+      <h1>결과</h1>
+      <dl>
+        <div><dt>평균 반응속도</dt><dd id="r-avg">-</dd></div>
+        <div><dt>최고 기록</dt><dd id="r-best">-</dd></div>
+        <div><dt>잡은 수</dt><dd id="r-hit">-</dd></div>
+        <div><dt>놓친 수</dt><dd id="r-miss">-</dd></div>
+      </dl>
+      <button id="btn-retry" type="button">다시하기</button>
+    </section>
+
+    <div id="status"><span id="status-dot"></span><span id="status-text">시작 중…</span><button id="status-retry" type="button" hidden>재시도</button></div>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
